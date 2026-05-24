@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MLBB Tools & Calculator - RannzStore</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    
+    <style>
+        /* --- RESET & STYLE DASAR PREMIUM --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #06090c;
+            color: #F1F5F9;
+            padding: 30px 15px;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            font-family: 'Rajdhani', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .wrapper {
+            width: 100%;
+            max-width: 680px;
+            animation: openWebAnim 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        }
+
+        @keyframes openWebAnim {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* TOP BAR */
+        .top-bar {
+            display: flex;
+            justify-content: flex-start;
+            margin-bottom: 20px;
+        }
+        .badge-version {
+            background: #F3AF00;
+            color: #000;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 11px;
+            padding: 5px 12px;
+            border-radius: 20px;
+            box-shadow: 0 0 15px rgba(243, 175, 0, 0.4);
+            animation: pulseGlow 2s infinite alternate;
+        }
+
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 5px rgba(243, 175, 0, 0.2); }
+            100% { box-shadow: 0 0 15px rgba(243, 175, 0, 0.6); }
+        }
+
+        header h1 {
+            text-align: center;
+            color: #F3AF00;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            text-transform: uppercase;
+            font-size: 32px;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+            text-shadow: 0 0 15px rgba(243, 175, 0, 0.4);
+        }
+
+        /* --- MENU TAB & ANIMASI KLIK --- */
+        .tab-menu {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        .tab-btn {
+            flex: 1;
+            padding: 16px;
+            background: #131A22;
+            border: 2px solid #233041;
+            color: #94A3B8;
+            cursor: pointer;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            border-radius: 8px;
+            text-transform: uppercase;
+            font-size: 13px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .tab-btn:hover {
+            color: #fff;
+            background: #1C2633;
+            border-color: #475569;
+            transform: translateY(-2px);
+        }
+        .tab-btn:active {
+            transform: scale(0.95) translateY(0);
+        }
+        .tab-btn.active {
+            background: linear-gradient(135deg, #F3AF00 0%, #D49900 100%);
+            color: #090D10;
+            border-color: #F3AF00;
+            box-shadow: 0 5px 20px rgba(243, 175, 0, 0.4);
+        }
+
+        /* --- KONTEN BOX & ANIMASI PINDAH TAB (FADE SLIDE) --- */
+        .tab-content {
+            background: #131A22;
+            border: 2px solid #233041;
+            border-radius: 16px;
+            padding: 30px;
+            display: none;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+        }
+        .tab-content.active {
+            display: block;
+            animation: tabSwitchEffect 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        @keyframes tabSwitchEffect {
+            from { opacity: 0; transform: translateY(15px) scale(0.99); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        h2 {
+            color: #F3AF00;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+        p {
+            color: #94A3B8;
+            font-size: 16px;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        /* CARDS WITH HOVER ANIMATION */
+        .section-card {
+            background: #0E1319;
+            border: 1px solid #1E293B;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 25px;
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .section-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(243, 175, 0, 0.3);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+        }
+        .section-card h3 {
+            color: #F3AF00;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 16px;
+            margin-bottom: 18px;
+            text-transform: uppercase;
+        }
+        .sub-card {
+            background: #0E1319;
+            border: 1px solid #1E293B;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 12px;
+            transition: background 0.2s ease;
+        }
+        .sub-card:hover {
+            background: #131A22;
+        }
+        .sub-card strong {
+            display: block;
+            color: #F3AF00;
+        }
+
+        /* INPUT FORM */
+        .input-group {
+            margin-bottom: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .input-group label {
+            font-size: 15px;
+            color: #CBD5E1;
+        }
+        .input-group input, .input-group select {
+            padding: 12px 15px;
+            background: #090D10;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 16px;
+            outline: none;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+        .input-group input:focus, .input-group select:focus {
+            border-color: #F3AF00;
+            box-shadow: 0 0 12px rgba(243, 175, 0, 0.4);
+            transform: scale(1.01);
+        }
+
+        /* BUTTONS ACTION & ANIMASI PETIR KILAT */
+        .action-btn {
+            width: 100%;
+            padding: 16px;
+            background: #F3AF00;
+            color: #000;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 16px;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(243, 175, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        .action-btn::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -50%; width: 30%; height: 100%;
+            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 100%);
+            transform: skewX(-25deg);
+            animation: lightSweep 3s infinite linear;
+        }
+        @keyframes lightSweep {
+            0% { left: -50%; }
+            100% { left: 150%; }
+        }
+        .action-btn:hover {
+            background: #ffbc05;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(243, 175, 0, 0.5);
+        }
+        .action-btn:active {
+            transform: scale(0.97) translateY(0);
+        }
+
+        .reset-btn {
+            width: 100%;
+            padding: 12px;
+            background: #1E293B;
+            color: #94A3B8;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 12px;
+            cursor: pointer;
+            margin-top: 10px;
+            text-transform: uppercase;
+            transition: all 0.2s ease;
+        }
+        .reset-btn:hover {
+            background: #EF4444;
+            color: #fff;
+        }
+
+        .ss-btn {
+            width: 100%;
+            padding: 15px;
+            background: #10B981;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 15px;
+            text-transform: uppercase;
+            transition: all 0.2s ease;
+            animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+        @keyframes popIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        /* HASIL HITUNG */
+        .result-box {
+            padding: 20px;
+            background: #090D10;
+            border-left: 5px solid #F3AF00;
+            border-radius: 6px;
+            font-size: 15px;
+            line-height: 1.6;
+            margin-top: 20px;
+            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+        .result-box strong {
+            color: #F3AF00;
+        }
+
+        /* ================= DESAIN BARU SEKSI SHARE ================= */
+        .share-section {
+            margin-top: 35px;
+            padding: 20px;
+            background: #0E1319;
+            border: 1px solid #233041;
+            border-radius: 10px;
+        }
+        .share-section h3 {
+            color: #F3AF00;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 15px;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+        .share-desc {
+            font-size: 14px;
+            color: #64748B;
+            margin-bottom: 15px;
+        }
+        .share-buttons-grid {
+            display: flex;
+            gap: 12px;
+        }
+        .share-item {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            text-decoration: none;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 12px;
+            border-radius: 6px;
+            transition: transform 0.2s;
+        }
+        .share-item:hover {
+            transform: translateY(-2px);
+        }
+        .wa-share { background: rgba(16, 185, 129, 0.1); border: 1px solid #10B981; color: #10B981; }
+        .tg-share { background: rgba(59, 130, 246, 0.1); border: 1px solid #3B82F6; color: #3B82F6; }
+
+        /* ================= DESAIN BARU SEKSI FAQ ================= */
+        .faq-section {
+            margin-top: 35px;
+            border-top: 1px dashed #233041;
+            padding-top: 25px;
+        }
+        .faq-section h3 {
+            color: #F3AF00;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 16px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+        .faq-item {
+            background: #0E1319;
+            border: 1px solid #1E293B;
+            border-radius: 8px;
+            padding: 15px 20px;
+            margin-bottom: 12px;
+        }
+        .faq-question {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 14px;
+            color: #F1F5F9;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .faq-answer {
+            font-size: 14px;
+            color: #94A3B8;
+            line-height: 1.5;
+        }
+
+        /* COMMUNITY & WA */
+        .extra-section {
+            margin-top: 40px;
+        }
+        .whatsapp-community-card {
+            background: #0E1319;
+            border: 2px solid #10B981;
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.15);
+            transition: transform 0.3s ease;
+        }
+        .whatsapp-community-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 25px rgba(16, 185, 129, 0.35);
+        }
+        .wa-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+            animation: floatIcon 3s infinite ease-in-out;
+        }
+        @keyframes floatIcon {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        .whatsapp-community-card h3 {
+            color: #10B981;
+            font-family: 'Orbitron', sans-serif;
+            margin-bottom: 10px;
+        }
+        .wa-btn {
+            display: inline-block;
+            width: 100%;
+            padding: 16px;
+            background: #10B981;
+            color: #fff;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            text-decoration: none;
+            border-radius: 40px;
+            margin-top: 20px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+        }
+
+        /* FOOTER STYLING */
+        footer {
+            margin-top: 50px;
+            padding: 20px 0;
+            text-align: center;
+            border-top: 1px solid #233041;
+        }
+        .copyright-main {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 12px;
+            color: #475569;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+        .brand-highlight {
+            color: #F3AF00;
+            font-weight: bold;
+        }
+        .copyright-sub {
+            font-size: 11px;
+            color: #334155;
+            margin-bottom: 0;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 480px) {
+            body { padding: 15px 10px; }
+            header h1 { font-size: 26px; }
+            .tab-content { padding: 20px 15px; }
+            .tab-btn { padding: 12px 6px; font-size: 11px; }
+            .share-buttons-grid { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="wrapper">
+    <div class="top-bar">
+        <div class="badge-version">VERSI 0.0.2 (UPDATED)</div>
+    </div>
+
+    <header>
+        <h1>MLBB Tools Calculator</h1>
+    </header>
+
+    <div class="tab-menu">
+        <button class="tab-btn active" onclick="switchTab('wr-calc')">Kalkulator WR</button>
+        <button class="tab-btn" onclick="switchTab('harga-calc')">Taksir Harga Akun</button>
+        <button class="tab-btn" onclick="switchTab('blog-meta')">🔥 Blog META S40</button>
+    </div>
+
+    <div id="wr-calc" class="tab-content active">
+        <h2>Win Rate Calculator Pro</h2>
+        <p>Hitung berapa total kemenangan beruntun (win streak) yang kamu butuhkan untuk mencapai target Win Rate impianmu.</p>
+        
+        <div class="input-group">
+            <label>Total Pertandingan Saat Ini</label>
+            <input type="number" id="total-match" placeholder="Contoh: 1000">
+        </div>
+
+        <div class="input-group">
+            <label>Win Rate Saat Ini (%)</label>
+            <input type="number" id="current-wr" placeholder="Contoh: 55" step="0.01">
+        </div>
+
+        <div class="input-group">
+            <label>Target Win Rate (%)</label>
+            <input type="number" id="target-wr" placeholder="Contoh: 60" step="0.01">
+        </div>
+
+        <button class="action-btn" onclick="hitungWR()">Hitung Win Streak</button>
+        <button class="reset-btn" onclick="resetForm('wr-calc')">Reset Input</button>
+
+        <div id="wr-result" class="result-box" style="display: none;"></div>
+
+        <div class="share-section">
+            <h3>📢 Bagikan Ke Tim Mabar Kamu</h3>
+            <p class="share-desc">Bantu temen kamu yang tersesat di tatanan tier badak buat hitung target WR mereka sekarang!</p>
+            <div class="share-buttons-grid">
+                <a href="https://api.whatsapp.com/send?text=Bro,%20coba%20hitung%20win%20streak%20MLBB%20lu%20pake%20Kalkulator%20RannzStore%20ini,%20akurat%20banget!%20Gas:%20" target="_blank" class="share-item wa-share">
+                    <span>🟢 WhatsApp</span>
+                </a>
+                <a href="https://t.me/share/url?url=&text=Rekomendasi%20Kalkulator%20WR%20dan%20Taksir%20Harga%20Akun%20MLBB%20paling%20pas%20di%20RannzStore!" target="_blank" class="share-item tg-share">
+                    <span>🔵 Telegram</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="faq-section">
+            <h3>❓ FAQ - Pertanyaan Yang Sering Ditanyakan</h3>
+            
+            <div class="faq-item">
+                <div class="faq-question">1. Bagaimana cara kerja kalkulator WR ini?</div>
+                <div class="faq-answer">Sistem kami menggunakan rumus matematika algoritma murni MLBB: <br><code style="color: #F3AF00;">Rumus = (Total Match × Target WR - 100 × Total Win) ÷ (100 - Target WR)</code>. Hasilnya dijamin 100% presisi sesuai dengan sistem hitungan in-game Moonton.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">2. Kenapa muncul eror saat saya klik hitung?</div>
+                <div class="faq-answer">Pastikan angka Target WR yang kamu masukkan <strong>lebih tinggi</strong> daripada Win Rate kamu yang sekarang. Sistem tidak bisa menghitung win streak jika target kamu justru di bawah pencapaian saat ini.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">3. Apakah kalkulator ini aman dan legal?</div>
+                <div class="faq-answer">100% Aman! Website ini tidak meminta data login, email, ataupun password akun MLBB kamu. Ini murni alat bantu kalkulasi matematis luar game yang dikembangkan secara independen oleh RannzStore.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">4. Mengapa win streak saya di game terasa sangat berat?</div>
+                <div class="faq-answer">Moonton menerapkan sistem <i>Losestreak System Matchmaking</i> jika kamu bermain terlalu sering setelah menang beruntun. Cek tips lengkap cara memecahkan algoritma losestreak tersebut di tab <strong>Blog META S40</strong> di atas!</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="harga-calc" class="tab-content">
+        <h2>Taksiran Harga Akun</h2>
+        <p>Masukkan jumlah aset permanen yang ada di dalam akun untuk mengetahui estimasi harga pasar second hand saat ini.</p>
+        
+        <div class="section-card">
+            <h3>👕 Koleksi Skin Akun</h3>
+            <div class="input-group"><label>Skin Legend Event / Gacha</label><input type="number" id="skin-legend-event" placeholder="0"></div>
+            <div class="input-group"><label>Skin Legend Shop (Magic Wheel)</label><input type="number" id="skin-legend-shop" placeholder="0"></div>
+            <div class="input-group"><label>Skin Grand / Collector / Collab Premium</label><input type="number" id="skin-grand" placeholder="0"></div>
+            <div class="input-group"><label>Skin Exquisite / Epic Limited / Squad</label><input type="number" id="skin-exquisite" placeholder="0"></div>
+            <div class="input-group"><label>Skin Deluxe / Epic Shop / Special Limited</label><input type="number" id="skin-deluxe" placeholder="0"></div>
+            <div class="input-group"><label>Skin Limited (Starlight / Promo Event)</label><input type="number" id="skin-limited" placeholder="0"></div>
+            <div class="input-group"><label>Skin Rare (Special Shop / Elite Limited)</label><input type="number" id="skin-rare" placeholder="0"></div>
+            <div class="input-group"><label>Skin Uncommon (Elite Shop / Season)</label><input type="number" id="skin-uncommon" placeholder="0"></div>
+            <div class="input-group"><label>Skin Common (Basic / Normal)</label><input type="number" id="skin-common" placeholder="0"></div>
+        </div>
+
+        <div class="section-card">
+            <h3>✨ Efek Recall (Permanen)</h3>
+            <div class="input-group"><label>Recall Epic Limited / Gacha Mahal</label><input type="number" id="recall-epic" placeholder="0"></div>
+            <div class="input-group"><label>Recall Squad / Event Shop</label><input type="number" id="recall-squad" placeholder="0"></div>
+            <div class="input-group"><label>Recall Shop Biasa / Gratisan</label><input type="number" id="recall-gratis" placeholder="0"></div>
+        </div>
+
+        <div class="section-card">
+            <h3>😂 Battle Emote</h3>
+            <div class="input-group"><label>Emote Esports Limited (MPL / M-Series)</label><input type="number" id="emote-esports" placeholder="0"></div>
+            <div class="input-group"><label>Emote Event / Gacha Skin Premium</label><input type="number" id="emote-event" placeholder="0"></div>
+            <div class="input-group"><label>Emote Gratisan / Shop Biasa</label><input type="number" id="emote-gratis" placeholder="0"></div>
+        </div>
+
+        <div class="section-card">
+            <h3>☠️ Efek Eliminasi (Permanen)</h3>
+            <div class="input-group"><label>Eliminasi Epic Limited / Gacha</label><input type="number" id="elim-epic" placeholder="0"></div>
+            <div class="input-group"><label>Eliminasi Event / Squad Shop</label><input type="number" id="elim-event" placeholder="0"></div>
+            <div class="input-group"><label>Eliminasi Gratisan / Starlight</label><input type="number" id="elim-gratis" placeholder="0"></div>
+        </div>
+
+        <div class="section-card">
+            <h3>🖼️ Border Avatar</h3>
+            <div class="input-group"><label>Border Super Limited / Gacha Sultan</label><input type="number" id="border-super" placeholder="0"></div>
+            <div class="input-group"><label>Border Event Special / Squad</label><input type="number" id="border-event" placeholder="0"></div>
+            <div class="input-group"><label>Border Gratisan / Season / Starlight</label><input type="number" id="border-gratis" placeholder="0"></div>
+        </div>
+
+        <div class="section-card">
+            <h3>🌟 Efek Spawn (Permanen)</h3>
+            <div class="input-group"><label>Efek Spawn Epic Limited / Gacha</label><input type="number" id="spawn-epic" placeholder="0"></div>
+            <div class="input-group"><label>Efek Spawn Event / Squad</label><input type="number" id="spawn-event" placeholder="0"></div>
+            <div class="input-group"><label>Efek Spawn Gratisan / Starlight</label><input type="number" id="spawn-gratis" placeholder="0"></div>
+        </div>
+
+        <div class="section-card">
+            <h3>👣 Efek Trail / Jejak Lari (Permanen)</h3>
+            <div class="input-group"><label>Efek Trail Premium / M-Series / Legend</label><input type="number" id="trail-premium" placeholder="0"></div>
+            <div class="input-group"><label>Efek Trail Starlight Bulanan</label><input type="number" id="trail-starlight" placeholder="0"></div>
+        </div>
+
+        <div class="section-card">
+            <h3>📣 Notifikasi Kill (Permanen)</h3>
+            <div class="input-group"><label>Notif Kill Epic Limited / Gacha S-Tier</label><input type="number" id="notif-epic" placeholder="0"></div>
+            <div class="input-group"><label>Notif Kill Event / Squad Shop</label><input type="number" id="notif-event" placeholder="0"></div>
+            <div class="input-group"><label>Notif Kill Starlight / Gratisan</label><input type="number" id="notif-gratis" placeholder="0"></div>
+        </div>
+
+        <div class="section-card">
+            <h3>🗿 Sacred Statue / Patung Turret</h3>
+            <div class="input-group"><label>Sacred Statue Epic Limited / Gacha</label><input type="number" id="statue-epic" placeholder="0"></div>
+            <div class="input-group"><label>Sacred Statue Starlight Member</label><input type="number" id="statue-starlight" placeholder="0"></div>
+            <div class="input-group"><label>Sacred Statue Gratisan / Shop Biasa</label><input type="number" id="statue-gratis" placeholder="0"></div>
+        </div>
+
+        <div class="section-card">
+            <h3>💬 Quick Chat Exclusive (Permanen)</h3>
+            <div class="input-group"><label>Chat Collab Anime / Gacha Premium</label><input type="number" id="chat-collab" placeholder="0"></div>
+            <div class="input-group"><label>Chat Caster / Tim Esports Limited</label><input type="number" id="chat-caster" placeholder="0"></div>
+            <div class="input-group"><label>Chat Event / Gratisan Standard</label><input type="number" id="chat-gratis" placeholder="0"></div>
+        </div>
+
+        <div class="section-card">
+            <h3>⚙️ Spesifikasi & Aset Lainnya</h3>
+            <div class="input-group">
+                <label>Status Emblem</label>
+                <select id="asset-emblem">
+                    <option value="max">Semua Emblem Max (Rata Kanan)</option>
+                    <option value="semi">Sebagian Max / Level Tinggi</option>
+                    <option value="low">Emblem Kecil / Akun Baru</option>
+                </select>
+            </div>
+            <div class="input-group"><label>Jumlah Hero yang Dimiliki</label><input type="number" id="asset-hero" placeholder="0"></div>
+            <div class="input-group"><label>Jumlah Diamond yang Mengendap</label><input type="number" id="asset-diamond" placeholder="0"></div>
+        </div>
+
+        <button class="action-btn" onclick="hitungHargaAkun()">Taksir Harga Akun</button>
+        <button class="reset-btn" onclick="resetForm('harga-calc')">Reset Input</button>
+
+        <div id="capture-area" style="background: transparent; margin-top: 20px;">
+            <div id="harga-result" class="result-box" style="display: none; margin-top: 0;"></div>
+        </div>
+        <button id="ss-btn" class="ss-btn" onclick="ambilScreenshot()" style="display: none;">📥 Simpan Hasil Jadi Gambar</button>
+    </div>
+        <div id="blog-meta" class="tab-content">
+        <h2>🔥 Kitab Taktis & Info Update Season 40</h2>
+        <p>Strategi rahasia pro player, rekomendasi setup talent, info penting seputar ranked, serta trik melewati tier badak.</p>
+
+        <div class="section-card" style="border-left: 3px solid #3B82F6;">
+            <h3>🔵 Blue Team vs 🔴 Red Team Strategy</h3>
+            <div class="sub-card" style="margin-bottom: 10px; background: rgba(59, 130, 246, 0.05);">
+                <strong>💎 Blue Team (First Pick Advantage):</strong>
+                <p style="font-size: 14px; color: #CBD5E1; margin: 5px 0 0 0;">Amankan hero Tier SSSS+ yang terlepas dari Ban phase (Contoh: Nolan, Joy, atau Tigreal). Jangan buang kesempatan mengunci fondasi kemenangan tim sejak awal.</p>
+            </div>
+            <div class="sub-card" style="background: rgba(239, 68, 68, 0.05);">
+                <strong>🩸 Red Team (Counter Pick Advantage):</strong>
+                <p style="font-size: 14px; color: #CBD5E1; margin: 5px 0 0 0;">Sengaja lepas 2 hero OP musuh demi mendapatkan *Double Pick* kuat di giliran pertama kamu untuk merusak total counter strategi core milik Blue Team.</p>
+            </div>
+        </div>
+
+        <div class="section-card">
+            <h3>🧠 Kombinasi Set Emblem Terbaik</h3>
+            <div class="sub-card" style="margin-bottom: 10px;">
+                <strong>⚡ Setup Core Assassin (One-Shot Gank):</strong>
+                <p style="font-size: 14px; color: #94A3B8; margin: 5px 0 0 0;">Emblem Assassin + Talent Rupture (Penetrasi) + Master Assassin (Duel 1v1) + Lethal Ignition (Efek Bakar). Cocok untuk hero lincah penculik tipis.</p>
+            </div>
+            <div class="sub-card">
+                <strong>🛡️ Setup Jungler Sawi / Roamer Tahan Badan:</strong>
+                <p style="font-size: 14px; color: #94A3B8; margin: 5px 0 0 0;">Emblem Tank + Talent Firmness (Physical Def) + Tenacity (Def Tambahan Darah Sekarat) + Brave Smite (HP Regen saat beri CC). Rusak formasi lawan tanpa takut mati gembos.</p>
+            </div>
+        </div>
+
+        <div class="section-card">
+            <h3>🚫 Hukum 2x Kalah & Jam Push Rank</h3>
+            <p style="font-size: 14px; color: #CBD5E1; line-height: 1.6; margin-bottom: 0;">
+                • <strong>Aturan Stop Main:</strong> Jika kamu kalah 2 kali berturut-turut saat solo rank, <strong>wajib stop main minimal 1 jam!</strong> Sistem Moonton butuh waktu mengocok ulang algoritma tim agar kamu tidak terus-menerus dipasangkan dengan tim beban emosional.<br><br>
+                • <strong>Golden Hours:</strong> Hindari push rank di jam pulang sekolah bocil. Waktu terbaik adalah di atas jam 9 malam atau subuh hari di mana emosi pemain jauh lebih tenang dan stabil.
+            </p>
+        </div>
+
+        <div class="section-card" style="border: 1px dashed #F3AF00; background: rgba(243,175,0,0.02);">
+            <h3>📅 Info Penutupan & Reward Season 40</h3>
+            <p style="font-size: 14px; color: #CBD5E1; margin-bottom: 0;">
+                Pantau terus sisa waktu kalender game kamu untuk mengejar target Mythic! Siapkan tabungan tiket dan dapatkan hadiah skin eksklusif season serta batas pembelian *First Purchase* awal season depan dengan harga promo diamond termurah.
+            </p>
+        </div>
+    </div>
+
+    <div class="extra-section">
+        <div class="whatsapp-community-card">
+            <div class="wa-icon">💬</div>
+            <h3>Komunitas Valuasi x RannzStore</h3>
+            <p>Mari bergabung di Saluran Resmi kami! Tempat diskusi aman, info restock, dan evaluasi aset langsung dipandu oleh tim admin.</p>
+            <a href="https://whatsapp.com/channel/0029VbBtXej8F2pFAwKh3L1T" target="_blank" class="wa-btn">
+                Gabung saluran Rannz →
+            </a>
+        </div>
+    </div>
+
+    <footer>
+        <p class="copyright-main">&copy; 2026 <span class="brand-highlight">RannzStore</span>. All Rights Reserved.</p>
+        <p class="copyright-sub">Seluruh aset kode, hak cipta tampilan, dan algoritma hitung dilindungi hukum digital. Dilarang keras melakukan kloning atau penggandaan halaman web tanpa izin tertulis dari pihak owner RyannzStore.</p>
+    </footer>
+</div>
+
+<!-- BAGIAN SISTEM UTAMA JAVASCRIPT -->
+<script>
+    // FUNCTION PINDAH TAB NAVIGASI
+    function switchTab(tabId) {
+        document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+
+        document.getElementById(tabId).classList.add('active');
+        if (event) event.currentTarget.classList.add('active');
+    }
+
+    // LOGIKA HITUNG KALKULATOR WIN RATE
+    function hitungWR() {
+        let tMatch = parseInt(document.getElementById('total-match').value);
+        let cWr = parseFloat(document.getElementById('current-wr').value);
+        let tWr = parseFloat(document.getElementById('target-wr').value);
+        let resultDiv = document.getElementById('wr-result');
+
+        if (isNaN(tMatch) || isNaN(cWr) || isNaN(tWr)) { alert("Harap isi semua kolom!"); return; }
+        if (cWr >= 100 || tWr >= 100 || cWr <= 0 || tWr <= 0) { alert("WR tidak valid!"); return; }
+        if (tWr <= cWr) { alert("Target WR harus lebih besar dari WR sekarang!"); return; }
+
+        let totalWin = Math.round(tMatch * (cWr / 100));
+        let rumusWinStreak = Math.ceil((tMatch * tWr - 100 * totalWin) / (100 - tWr));
+
+        resultDiv.style.display = "block";
+        resultDiv.innerHTML = `Kamu memerlukan <strong>${rumusWinStreak} kali Win Streak</strong> tanpa kalah untuk mencapai WR <strong>${tWr}%</strong>.<br>Total match kamu akan menjadi <strong>${tMatch + rumusWinStreak} match</strong>.`;
+    }
+
+    // LOGIKA HITUNG TAKSIR HARGA AKUN VERSI 0.0.2
+    function hitungHargaAkun() {
+        function getVal(id) {
+            let val = parseInt(document.getElementById(id).value);
+            return isNaN(val) || val < 0 ? 0 : val;
+        }
+
+        // Valuasi Harga Item Pasar v0.0.2
+        let totalSkin = 
+            (getVal('skin-legend-event') * 350000) + (getVal('skin-legend-shop') * 150000) +
+            (getVal('skin-grand') * 100000) + (getVal('skin-exquisite') * 45000) +
+            (getVal('skin-deluxe') * 25000) + (getVal('skin-limited') * 12000) +
+            (getVal('skin-rare') * 5000) + (getVal('skin-uncommon') * 2000) + (getVal('skin-common') * 500);
+
+        let totalRecall = (getVal('recall-epic') * 60000) + (getVal('recall-squad') * 10000) + (getVal('recall-gratis') * 500);
+        let totalEmote = (getVal('emote-esports') * 3000) + (getVal('emote-event') * 1000) + (getVal('emote-gratis') * 100);
+        let totalElim = (getVal('elim-epic') * 25000) + (getVal('elim-event') * 6000) + (getVal('elim-gratis') * 500);
+        let totalBorder = (getVal('border-super') * 20000) + (getVal('border-event') * 5000) + (getVal('border-gratis') * 350);
+        let totalSpawn = (getVal('spawn-epic') * 35000) + (getVal('spawn-event') * 8500) + (getVal('spawn-gratis') * 1000);
+        let totalTrail = (getVal('trail-premium') * 22500) + (getVal('trail-starlight') * 1000);
+        let totalNotif = (getVal('notif-epic') * 42500) + (getVal('notif-event') * 15000) + (getVal('notif-gratis') * 2000);
+        let totalStatue = (getVal('statue-epic') * 15000) + (getVal('statue-starlight') * 1750) + (getVal('statue-gratis') * 350);
+        let totalChat = (getVal('chat-collab') * 15000) + (getVal('chat-caster') * 5000) + (getVal('chat-gratis') * 1000);
+
+        let statusEmblem = document.getElementById('asset-emblem').value;
+        let hargaEmblem = statusEmblem === 'max' ? 45000 : (statusEmblem === 'semi' ? 15000 : 0);
+        let totalHero = getVal('asset-hero') * 200;       
+        let totalDiamond = getVal('asset-diamond') * 150; 
+
+        let grandTotal = totalSkin + totalRecall + totalEmote + totalElim + totalBorder + totalSpawn + totalTrail + totalNotif + totalStatue + totalChat + hargaEmblem + totalHero + totalDiamond;
+
+        let resultDiv = document.getElementById('harga-result');
+        let ssBtn = document.getElementById('ss-btn');
+        resultDiv.style.display = "block";
+
+        if (grandTotal === 0) {
+            resultDiv.innerHTML = `Form masih kosong. Estimasi harga pasaran: <strong>Rp0</strong>.`;
+            ssBtn.style.display = "none";
+        } else {
+            resultDiv.innerHTML = `
+                <strong>⚙️ RANNZSTORE OFFICIAL CALCULATOR RESULT</strong><br>
+                =================================<br>
+                💰 Estimasi Nilai Pasar: <strong>Rp ${grandTotal.toLocaleString('id-ID')}</strong><br>
+                =================================<br>
+                <span style="font-size: 11px; color: #94A3B8;">*Hasil cetak screenshot resmi dari sistem penaksir RannzStore.</span>
+            `;
+            ssBtn.style.display = "block";
+        }
+    }
+
+    // FUNCTION RESET INPUTAN FORM
+    function resetForm(tabId) {
+        let container = document.getElementById(tabId);
+        container.querySelectorAll('input').forEach(input => input.value = '');
+        if (tabId === 'wr-calc') document.getElementById('wr-result').style.display = 'none';
+        else { document.getElementById('harga-result').style.display = 'none'; document.getElementById('ss-btn').style.display = 'none'; }
+    }
+
+    // FUNCTION SCREENSHOT CANVAS SIMPAN GAMBAR
+    function ambilScreenshot() {
+        let area = document.getElementById('capture-area');
+        area.style.padding = "10px";
+        html2canvas(area, { backgroundColor: "#131A22", scale: 2 }).then(canvas => {
+            area.style.padding = "0px";
+            let link = document.createElement('a');
+            link.download = 'Hasil_Valuasi_RannzStore.png';
+            link.href = canvas.toDataURL();
+            link.click();
+        });
+    }
+</script>
+</body>
+</html>
